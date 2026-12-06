@@ -1,24 +1,20 @@
 /**
  * The public Supabase key the website uses for login.
  *
- * Supabase is retiring the legacy "anon" key by the end of 2026 in favor of a
- * publishable key (sb_publishable_...). Both carry the same low privileges.
- * Reads the publishable key first and falls back to the legacy key, so the
- * switch is: set NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in Vercel, redeploy,
- * test login, then remove NEXT_PUBLIC_SUPABASE_ANON_KEY and deactivate the
- * legacy key in Supabase (Settings > API Keys; reversible).
+ * This is the publishable key (sb_publishable_...), which replaced the legacy
+ * "anon" key in December 2026. It carries the same low privileges, and every
+ * table read is refused to it anyway (row level security, no grants).
+ *
+ * There is deliberately no fallback to the legacy key: if the variable is
+ * missing, the build fails loudly instead of quietly using a retired key.
  *
  * NEXT_PUBLIC_ values are built into the page at build time, so a changed
  * value needs a redeploy.
  */
 export function supabasePublicKey(): string {
-  const key =
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!key) {
-    throw new Error(
-      "Set NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or the legacy NEXT_PUBLIC_SUPABASE_ANON_KEY)",
-    );
+    throw new Error("Set NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (the sb_publishable_... key)");
   }
   return key;
 }
