@@ -6,9 +6,10 @@ import { HigherLowerGame, type GameCity } from "@/components/HigherLowerGame";
 import { getAllCities } from "@/lib/cities";
 import { OG_IMAGES } from "@/lib/og";
 
-// Populations change once a year, so rebuild the city list once a day.
-// This keeps the ~2 MB /cities/all fetch off every visit.
-export const revalidate = 86400;
+// Rebuild the city list at most once an hour (the same as city pages). This keeps
+// the ~2 MB /cities/all fetch off every visit, and if the API was down or older
+// when a build ran, the game recovers within the hour instead of the next day.
+export const revalidate = 3600;
 
 const TITLE = "Higher or Lower: U.S. City Populations · CivicGrid";
 const DESCRIPTION = "Two U.S. cities. Which has more people? One wrong answer ends the run.";
