@@ -7,9 +7,10 @@ import { project } from "@/lib/albersUsa";
 import { getAllCities } from "@/lib/cities";
 import { OG_IMAGES } from "@/lib/og";
 
-// City locations rarely change, so rebuild the list once a day.
-// This keeps the ~2 MB /cities/all fetch off every visit.
-export const revalidate = 86400;
+// Rebuild the city list at most once an hour (the same as city pages). This keeps
+// the ~2 MB /cities/all fetch off every visit, and if the API was down or older
+// when a build ran, the game recovers within the hour instead of the next day.
+export const revalidate = 3600;
 
 const TITLE = "Pin the City: U.S. Map Game · CivicGrid";
 const DESCRIPTION = "Drop a pin where you think each U.S. city is. Closer scores higher. Five cities a game.";
