@@ -38,6 +38,9 @@ export type City = {
   // Appointed administrator (API migration 008): town administrator, city manager.
   administrator_name?: string | null;
   administrator_title?: string | null;
+  // City point from the Census Gazetteer (API migration 015). Null when unknown.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 /** The lean row the explorer and pickers need. Keeps the /api/search payload small. */
