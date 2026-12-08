@@ -57,6 +57,7 @@ export default function PlayPage() {
           <GameCard
             title="Higher or lower"
             blurb="Two cities. Which has more people? One wrong answer ends the run."
+            href="/play/higher-or-lower"
             icon={svg(<><path d="M7 4v16" /><path d="M3 8l4-4 4 4" /><path d="M17 20V4" /><path d="M13 16l4 4 4-4" /></>)}
           />
           <GameCard
