@@ -114,10 +114,21 @@ export default async function StateDetailPage({
             </Link>
           ))}
         </div>
-        {remaining > 0 ? (
-          <p className="text-sm text-slate-400 mt-5">…and {remaining.toLocaleString()} more {remaining === 1 ? "city" : "cities"} in {state.state_name}.</p>
-        ) : null}
       </Section>
+
+      {remaining > 0 ? (
+        <Section title={`All cities in ${state.state_name}`} subtitle={`${state.city_count.toLocaleString()} cities, A to Z`}>
+          <ul className="columns-2 sm:columns-3 gap-x-8 text-sm">
+            {state.all_cities.map((c) => (
+              <li key={c.id} className="break-inside-avoid py-1">
+                <Link href={`/cities/${citySlug(c.city, c.state_code)}`} className="text-slate-600 hover:text-slate-900 hover:underline">
+                  {c.city}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       <section className="py-12 bg-slate-50 border-t border-slate-200">
         <div className="mx-auto max-w-3xl px-6">

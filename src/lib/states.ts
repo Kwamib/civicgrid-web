@@ -8,6 +8,8 @@ export type StateSummary = {
   party_breakdown: Record<string, number>;
   dominant_party: string;
   top_cities: City[];
+  /** Every city in the state, A to Z, so each one gets a plain link. */
+  all_cities: Pick<City, "id" | "city" | "state_code">[];
 };
 
 export const TOP_CITIES_LIMIT = 20;
@@ -53,6 +55,10 @@ export async function getAllStates(): Promise<StateSummary[]> {
       .sort((a, b) => (b.population || 0) - (a.population || 0))
       .slice(0, TOP_CITIES_LIMIT);
 
+    const all_cities = [...rows]
+      .sort((a, b) => a.city.localeCompare(b.city, "en-US"))
+      .map((c) => ({ id: c.id, city: c.city, state_code: c.state_code }));
+
     summaries.push({
       state_code: code,
       state_name: rows[0].state_name || code,
@@ -61,6 +67,7 @@ export async function getAllStates(): Promise<StateSummary[]> {
       party_breakdown,
       dominant_party,
       top_cities,
+      all_cities,
     });
   }
 
