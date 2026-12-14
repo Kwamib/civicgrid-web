@@ -16,6 +16,7 @@ import { BetaNotice } from "@/components/BetaNotice";
 import { Footer } from "@/components/Footer";
 import { Card, CodeBlock, Eyebrow, StatusBadge } from "@/components/ui";
 import { OG_IMAGES } from "@/lib/og";
+import { stateSlug } from "@/lib/slug";
 
 export const revalidate = 3600;
 
@@ -96,9 +97,21 @@ export default async function CityDetailPage({ params }: { params: Promise<{ slu
       <Header />
       <BetaNotice />
       <main id="main" className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-14 pt-6 sm:px-6 lg:px-8">
-        <Link href="/" className="text-sm text-cobalt hover:underline">
-          ← Back to city explorer
-        </Link>
+        <nav aria-label="Breadcrumb" className="text-sm">
+          <Link href="/" className="text-cobalt hover:underline">
+            City explorer
+          </Link>
+          {city.state_name ? (
+            <>
+              <span className="mx-2 text-muted">/</span>
+              <Link href={`/states/${stateSlug(city.state_name)}`} className="text-cobalt hover:underline">
+                {city.state_name}
+              </Link>
+            </>
+          ) : null}
+          <span className="mx-2 text-muted">/</span>
+          <span className="text-muted">{city.city}</span>
+        </nav>
 
         <div className="mb-8 mt-6">
           <Eyebrow>City profile · {city.city_type || "City"}</Eyebrow>

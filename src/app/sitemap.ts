@@ -21,11 +21,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/privacy`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const cityRoutes: MetadataRoute.Sitemap = cities.map((c) => ({
-    url: `${BASE}/cities/${citySlug(c.city, c.state_code)}`,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  // lastModified = when the city's record really last changed or was checked,
+  // never "now": a date that moves on every build teaches Google to ignore it.
+  const cityRoutes: MetadataRoute.Sitemap = cities.map((c) => {
+    const lastModified = latestDate(c.leader_last_verified_at, c.last_checked_at);
+    return {
+      url: `${BASE}/cities/${citySlug(c.city, c.state_code)}`,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    };
+  });
 
   const stateNames = new Map<string, string>();
   for (const c of cities) {
@@ -39,22 +45,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const topCities = [...cities]
-    .sort((a, b) => (b.population || 0) - (a.population || 0))
-    .slice(0, 20);
+  // Compare pages (/compare/a/vs/b) stay on the site but are left out of the
+  // sitemap: auto-generated pairs are the kind of page Google declines to index.
+  return [...staticRoutes, ...stateRoutes, ...cityRoutes];
+}
 
-  const compareRoutes: MetadataRoute.Sitemap = [];
-  for (let i = 0; i < topCities.length; i++) {
-    for (let j = i + 1; j < topCities.length; j++) {
-      const a = citySlug(topCities[i].city, topCities[i].state_code);
-      const b = citySlug(topCities[j].city, topCities[j].state_code);
-      compareRoutes.push({
-        url: `${BASE}/compare/${a}/vs/${b}`,
-        changeFrequency: "monthly",
-        priority: 0.5,
-      });
-    }
-  }
-
-  return [...staticRoutes, ...stateRoutes, ...cityRoutes, ...compareRoutes];
+/** The later of two ISO dates, or undefined when neither is a real date. */
+function latestDate(...values: (string | null | undefined)[]): Date | undefined {
+  const times = values
+    .map((v) => (v ? Date.parse(v) : NaN))
+    .filter((t) => Number.isFinite(t));
+  return times.length ? new Date(Math.max(...times)) : undefined;
 }
