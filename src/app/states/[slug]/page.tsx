@@ -51,7 +51,6 @@ export default async function StateDetailPage({
   }
 
   const remaining = state.city_count - state.top_cities.length;
-  const partyRows = Object.entries(state.party_breakdown).sort((a, b) => b[1] - a[1]);
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -78,25 +77,8 @@ export default async function StateDetailPage({
             <span className="font-medium">{state.city_count.toLocaleString()}</span> cities ·{" "}
             <span className="font-medium">{state.total_population.toLocaleString()}</span> residents
           </p>
-          <div className="flex flex-wrap gap-2">
-            <Badge>Dominant: {state.dominant_party}</Badge>
-          </div>
         </div>
       </section>
-
-      <Section title="Leadership by party" subtitle="How many cities each party leads">
-        <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-          {partyRows.map(([party, count]) => (
-            <div key={party} className="flex items-baseline justify-between gap-4 border-b border-slate-100 pb-3">
-              <dt className="text-sm text-slate-500 flex-shrink-0"><PartyBadge party={party} /></dt>
-              <dd className="text-sm font-medium text-right">
-                {count.toLocaleString()}{" "}
-                <span className="text-slate-400 font-normal">{count === 1 ? "city" : "cities"}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
 
       <Section title="Largest cities" subtitle={`Top ${Math.min(TOP_CITIES_LIMIT, state.top_cities.length)} by population`}>
         <div className="divide-y divide-slate-100">
@@ -159,17 +141,4 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
   );
 }
 
-function Badge({ children }: { children: React.ReactNode }) {
-  return <span className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-full text-slate-600">{children}</span>;
-}
 
-function PartyBadge({ party }: { party: string }) {
-  if (!party) return null;
-  const p = party.toLowerCase();
-  let bg = "#f1f5f9";
-  let fg = "#475569";
-  if (p.includes("democrat")) { bg = "#eff6ff"; fg = "#1e40af"; }
-  else if (p.includes("republican")) { bg = "#fef2f2"; fg = "#991b1b"; }
-  else if (p.includes("independent")) { bg = "#fdf4ff"; fg = "#86198f"; }
-  return <span className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ background: bg, color: fg }}>{party}</span>;
-}

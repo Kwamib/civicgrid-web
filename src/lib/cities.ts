@@ -277,3 +277,17 @@ export async function getCityDetailBySlug(slug: string): Promise<CityDetail | nu
 export async function getCityBySlug(slug: string): Promise<City | null> {
   return (await getCityDetailBySlug(slug))?.city ?? null;
 }
+
+/** Party is shown only for cities this large. Smaller cities show nothing:
+ *  most of their races are nonpartisan and the party isn't verified. */
+export const PARTY_MIN_POPULATION = 250_000;
+
+const NOT_A_PARTY = new Set(["", "nonpartisan", "unknown", "none"]);
+
+/** The mayor's party to display, or null when it shouldn't be shown. */
+export function displayParty(city: { population?: number | null; leader_party?: string | null }): string | null {
+  const party = (city.leader_party || "").trim();
+  if ((city.population ?? 0) < PARTY_MIN_POPULATION) return null;
+  if (NOT_A_PARTY.has(party.toLowerCase())) return null;
+  return party;
+}

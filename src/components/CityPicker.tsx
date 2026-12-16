@@ -8,16 +8,6 @@ function getInitials(name: string): string {
   return name.split(/\s+/).map((p) => p[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
 }
 
-function PartyBadge({ party }: { party: string }) {
-  if (!party) return null;
-  const p = party.toLowerCase();
-  let bg = "#f1f5f9";
-  let fg = "#475569";
-  if (p.includes("democrat")) { bg = "#eff6ff"; fg = "#1e40af"; }
-  else if (p.includes("republican")) { bg = "#fef2f2"; fg = "#991b1b"; }
-  else if (p.includes("independent")) { bg = "#fdf4ff"; fg = "#86198f"; }
-  return <span className="text-[10px] px-2 py-0.5 rounded font-medium whitespace-nowrap" style={{ background: bg, color: fg }}>{party}</span>;
-}
 
 export function CityPicker({
   label,
@@ -117,7 +107,6 @@ export function CityPicker({
                     <div className="text-xs text-slate-500 truncate">{c.leader_name || "—"}</div>
                   </div>
                 </div>
-                <PartyBadge party={c.leader_party} />
               </button>
             ))
           )}
