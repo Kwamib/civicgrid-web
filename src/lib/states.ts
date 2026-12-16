@@ -5,19 +5,12 @@ export type StateSummary = {
   state_name: string;
   city_count: number;
   total_population: number;
-  party_breakdown: Record<string, number>;
-  dominant_party: string;
   top_cities: City[];
   /** Every city in the state, A to Z, so each one gets a plain link. */
   all_cities: Pick<City, "id" | "city" | "state_code">[];
 };
 
 export const TOP_CITIES_LIMIT = 20;
-
-function normalizeParty(party: string | null | undefined): string {
-  const p = (party || "").trim();
-  return p.length ? p : "Unknown";
-}
 
 export async function getAllStates(): Promise<StateSummary[]> {
   const cities = await getAllCities();
@@ -33,22 +26,10 @@ export async function getAllStates(): Promise<StateSummary[]> {
 
   const summaries: StateSummary[] = [];
   for (const [code, rows] of byState) {
-    const party_breakdown: Record<string, number> = {};
     let total_population = 0;
 
     for (const row of rows) {
       total_population += row.population || 0;
-      const party = normalizeParty(row.leader_party);
-      party_breakdown[party] = (party_breakdown[party] || 0) + 1;
-    }
-
-    let dominant_party = "Unknown";
-    let dominant_count = -1;
-    for (const [party, count] of Object.entries(party_breakdown)) {
-      if (count > dominant_count) {
-        dominant_count = count;
-        dominant_party = party;
-      }
     }
 
     const top_cities = [...rows]
@@ -64,8 +45,6 @@ export async function getAllStates(): Promise<StateSummary[]> {
       state_name: rows[0].state_name || code,
       city_count: rows.length,
       total_population,
-      party_breakdown,
-      dominant_party,
       top_cities,
       all_cities,
     });

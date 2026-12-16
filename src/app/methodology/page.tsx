@@ -94,7 +94,7 @@ export default function MethodologyPage() {
             <li>An official leadership page has been found for about half of the cities so far. Coverage is growing.</li>
             <li>Checks run in batches; a regular weekly schedule is being set up.</li>
             <li>Population figures are Census Bureau estimates. The release year isn&apos;t yet stored with each record.</li>
-            <li>Party is shown only where a record already carries it. Many city offices are nonpartisan.</li>
+            <li>Party affiliation is shown only for cities of 250,000 or more, and only where a source names the mayor&apos;s party. Most city elections are nonpartisan, so smaller cities show no party.</li>
           </ul>
         </Step>
 

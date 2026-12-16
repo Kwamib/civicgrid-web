@@ -9,11 +9,11 @@ import { OG_IMAGES } from "@/lib/og";
 export const metadata: Metadata = {
   title: "Cities & Mayors by State · CivicGrid",
   description:
-    "Browse US municipal leadership data by state. City counts, populations, and party breakdowns for every state CivicGrid covers.",
+    "Browse US municipal leadership data by state. City counts, populations, and the largest cities for every state CivicGrid covers.",
   openGraph: {
     title: "Cities & Mayors by State · CivicGrid",
     description:
-      "Browse US municipal leadership data by state — city counts, populations, and party breakdowns.",
+      "Browse US municipal leadership data by state — city counts, populations, and the largest cities.",
     url: "https://www.civicgrid.org/states",
     siteName: "CivicGrid",
     type: "website",

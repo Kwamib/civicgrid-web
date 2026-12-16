@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getCityDetailBySlug, type City, type CityHistory } from "@/lib/cities";
+import { displayParty, getCityDetailBySlug, type City, type CityHistory } from "@/lib/cities";
 import {
   displayHost,
   formatDate,
@@ -140,7 +140,7 @@ export default async function CityDetailPage({ params }: { params: Promise<{ slu
                 />
               ) : null}
               {gov ? <Def term="Form of government" value={gov} /> : null}
-              {city.leader_party ? <Def term="Party" value={city.leader_party} /> : null}
+              {displayParty(city) ? <Def term="Party affiliation" value={displayParty(city)!} /> : null}
               <Def
                 term="Population"
                 value={formatPopulation(city.population)}
